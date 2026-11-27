@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Americana Logistics Workspace"><title>Americana | Logistics Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9Ijk0IiBoZWlnaHQ9Ijk0IiByeD0iMjUiIGZpbGw9IiNFNjZCMkUiLz4KPHBhdGggZD0iTTUwIDE3IDE4IDgwaDE3bDctMTVoMTdsNyAxNWgxN0w1MCAxN1ptMCAyNyA1IDEwSDQ1bDUtMTBaIiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPg==">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPkFtZXJpY2FuYSB3b3JkbWFyazwvdGl0bGU+PHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjUwNCIgaGVpZ2h0PSIxMzQiIHJ4PSI2NiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTc0YjgzIiBzdHJva2Utd2lkdGg9IjEwIi8+PHJlY3QgeD0iMTkiIHk9IjE5IiB3aWR0aD0iNDgyIiBoZWlnaHQ9IjExMiIgcng9IjU2IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWU1ZjAiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjI2MCIgeT0iOTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjY4IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iLTIiIGZpbGw9IiNlMTI1MWIiPkFNRVJJQ0FOQTwvdGV4dD48L3N2Zz4=" alt="Americana"><div><b>LOGISTICS</b><small>WORKSPACE</small></div></div>
+      <div class="login-heading"><p class="eyebrow">WORKSPACE ACCESS</p><h1>Welcome back</h1><p>Sign in to access the Americana logistics workspace.</p></div>
+      <form id="loginForm">
+        <label for="username">Username</label><input id="username" type="email" autocomplete="username" placeholder="name@company.com" required>
+        <label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" id="togglePassword">Show</button></div>
+        <label for="jobTitle">Job Title <span>Must be Logistics</span></label><input id="jobTitle" type="text" placeholder="Logistics" autocomplete="organization-title" required>
+        <p id="jobError" class="field-error" aria-live="polite"></p><button class="primary-btn login-btn" type="submit">Sign in <b>→</b></button><p id="loginError" class="login-error" role="alert"></p>
+      </form>
+      <div class="login-footer"><i></i> Authorized access only</div>
+    </div><p class="login-bottom">AMERICANA LOGISTICS · INTERNAL WORKSPACE</p>
+  </section>
+
+  <section id="shutdownView" class="shutdown-view hidden">
+    <div class="shutdown-card">
+      <div class="shutdown-symbol">!</div><p class="eyebrow">SYSTEM LOCKDOWN</p><h1>Workspace is offline</h1>
+      <p>The administrator has shut down this workspace. All active user sessions have been revoked.</p>
+      <button id="showRecoveryBtn" class="outline-btn">Administrator recovery</button>
+      <form id="recoveryForm" class="hidden">
+        <label for="recoveryUsername">Admin Username</label><input id="recoveryUsername" type="email" required>
+        <label for="recoveryPassword">Admin Password</label><input id="recoveryPassword" type="password" required>
+        <label for="recoveryJob">Job Title</label><input id="recoveryJob" type="text" value="Logistics" required>
+        <p id="recoveryError" class="field-error"></p><button class="primary-btn" type="submit">Restore workspace</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand sidebar-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMTUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPkFtZXJpY2FuYSB3b3JkbWFyazwvdGl0bGU+PHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjUwNCIgaGVpZ2h0PSIxMzQiIHJ4PSI2NiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMTc0YjgzIiBzdHJva2Utd2lkdGg9IjEwIi8+PHJlY3QgeD0iMTkiIHk9IjE5IiB3aWR0aD0iNDgyIiBoZWlnaHQ9IjExMiIgcng9IjU2IiBmaWxsPSJub25lIiBzdHJva2U9IiNkOWU1ZjAiIHN0cm9rZS13aWR0aD0iMyIvPjx0ZXh0IHg9IjI2MCIgeT0iOTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjY4IiBmb250LXdlaWdodD0iOTAwIiBsZXR0ZXItc3BhY2luZz0iLTIiIGZpbGw9IiNlMTI1MWIiPkFNRVJJQ0FOQTwvdGV4dD48L3N2Zz4=" alt="Americana"><div><b>LOGISTICS</b><small>WORKSPACE</small></div></div>
+      <p class="workspace-label">WORKSPACE</p>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="home" data-perm="home.view"><span>⌂</span>Home</button>
+        <button class="nav-item" data-page="export" data-perm="export.csv"><span>⇩</span>Export to Sheet</button>
+        <button class="nav-item" data-page="entry" data-perm="entry.view"><span>＋</span>Data Entry</button>
+        <button class="nav-item hidden" data-page="admin" data-perm-any="users.manage permissions.manage sessions.manage audit.view settings.manage workspace.restart workspace.shutdown"><span>⚙</span>Admin Settings</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-status"><i></i><div><b>Workspace active</b><small id="roleLabel">User session</small></div></div><button id="logoutBtn" class="logout-btn">↪ &nbsp;Sign out</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumb">Logistics <span>/</span> <b id="breadcrumbCurrent">Overview</b></div><div class="top-user"><div class="avatar" id="avatar">Z</div><div><b id="userDisplay">User</b><small id="jobDisplay">Logistics</small></div><span id="roleBadge" class="role-badge">ADMIN</span></div></header>
+      <section id="homePage" class="page active-page">
+        <div class="page-heading"><div><p class="eyebrow">LOGISTICS OVERVIEW</p><h1>Good to see you, <span id="welcomeName">Zeiad</span>.</h1><p class="subheading">Your logistics workspace at a glance.</p></div><button class="primary-btn" data-go="entry" data-perm="records.add">＋ Add new record</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Total records</span><strong id="totalRecords">0</strong><small>All saved logistics entries</small></article>
+          <article class="stat-card"><span>Due dates tracked</span><strong id="dueRecords">0</strong><small>Records with a due date</small></article>
+          <article class="stat-card"><span>Shipping lines</span><strong id="shippingLines">0</strong><small>Unique shipping lines</small></article>
+        </div>
+        <div class="content-card"><div class="card-heading"><div><h2>Recent records</h2><p>Your latest logistics entries</p></div><button class="text-btn" data-go="export">View all records →</button></div><div class="table-wrap"><table><thead><tr><th>Invoice No.</th><th>Loading Date</th><th>Shipping Line</th><th>POL–POD</th><th>Due Date</th></tr></thead><tbody id="recentTableBody"></tbody></table></div></div>
+      </section>
+
+      <section id="entryPage" class="page">
+        <div class="page-heading"><div><p class="eyebrow">RECORD MANAGEMENT</p><h1>Data Entry</h1><p class="subheading">Enter shipment and invoice information.</p></div><div class="record-count"><b id="entryCount">0</b> saved records</div></div>
+        <div id="importBanner" class="export-banner hidden"><div class="export-file-icon">↥</div><div><b>Records found in this browser</b><p id="importText">Records saved by the previous browser-only version were found. Import them into the database (originals stay untouched in this browser).</p></div><button id="importBtn" class="primary-btn push-right" type="button">Import records</button></div>
+        <div class="content-card"><div class="card-heading"><div><h2>Shipment details</h2><p>Complete the fields, then save the record.</p></div><span class="required-note">* Required fields</span></div>
+          <form id="recordForm" data-perm="records.add" data-perm-edit="records.edit"><div class="form-grid">
+            <div class="form-field"><label for="loadingDate">Loading Date *</label><input type="date" id="loadingDate" required></div>
+            <div class="form-field"><label for="shippingLine">Shipping Line *</label><input id="shippingLine" placeholder="Enter shipping line" required></div>
+            <div class="form-field"><label for="oracle">Oracle</label><input id="oracle" placeholder="Oracle reference"></div>
+            <div class="form-field"><label for="polPod">POL - POD *</label><input id="polPod" placeholder="e.g. Alexandria - Rotterdam" required></div>
+            <div class="form-field"><label for="invoiceNo">Invoice No. *</label><input id="invoiceNo" placeholder="Invoice number" required></div>
+            <div class="form-field"><label for="invoiceDate">Invoice Date</label><input type="date" id="invoiceDate"></div>
+            <div class="form-field"><label for="dueDate">Due Date</label><input type="date" id="dueDate"></div>
+            <div class="form-field full-field"><label for="description">Description</label><textarea id="description" rows="3" placeholder="Shipment notes..."></textarea></div>
+          </div><div class="form-actions"><span id="editBanner" class="edit-banner hidden">Editing an existing record</span><button type="button" id="cancelEditBtn" class="outline-btn hidden">Cancel edit</button><button type="reset" class="outline-btn">Clear fields</button><button type="submit" class="primary-btn" id="saveRecordBtn">Save record →</button></div></form>
+        </div>
+        <div class="content-card"><div class="card-heading"><div><h2>Saved records</h2><p>Stored in this browser.</p></div><div class="record-actions"><button class="outline-btn js-import" type="button" data-perm="records.add">⇧ Import file</button><button id="clearRecordsBtn" class="danger-btn hidden" type="button" data-perm="records.delete">Clear all records</button><button class="text-btn" data-go="export">Go to export →</button></div></div><div class="table-wrap"><table><thead><tr><th>Loading Date</th><th>Shipping Line</th><th>Oracle</th><th>POL–POD</th><th>Invoice No.</th><th>Invoice Date</th><th>Due Date</th><th>Description</th><th class="action-column">Action</th></tr></thead><tbody id="entryTableBody"></tbody></table></div></div>
+      </section>
+
+      <section id="exportPage" class="page">
+        <div class="page-heading"><div><p class="eyebrow">DATA & REPORTING</p><h1>Export to Sheet</h1><p class="subheading">Review and download logistics records.</p></div><div class="head-actions"><button id="importFileBtn" class="outline-btn js-import" type="button" data-perm="records.add">⇧ Import file</button><button id="exportBtn" class="primary-btn" data-perm="export.csv">⇩ Export CSV</button></div></div>
+        <div class="export-banner"><div class="export-file-icon">CSV</div><div><b>Your data, ready for Excel</b><p>Download a UTF-8 CSV file that opens in Microsoft Excel.</p></div><span class="export-total"><b id="exportCount">0</b><small>records</small></span></div>
+        <div class="content-card"><div class="card-heading export-card-heading"><div><h2>Logistics records</h2><p id="exportDescription">All saved shipment records</p></div><div class="search-box">⌕ <input id="searchRecords" type="search" placeholder="Search records..."></div></div><div class="table-wrap"><table><thead id="exportHead"><tr><th data-sort="loadingDate">Loading Date</th><th data-sort="shippingLine">Shipping Line</th><th data-sort="oracle">Oracle</th><th data-sort="polPod">POL–POD</th><th data-sort="invoiceNo">Invoice No.</th><th data-sort="invoiceDate">Invoice Date</th><th data-sort="dueDate">Due Date</th><th data-sort="description">Description</th></tr></thead><tbody id="exportTableBody"></tbody></table></div><div class="table-foot"><span id="tableSummary">Showing 0 records</span><span>Click a column title to sort · export uses the current search and sort</span></div></div>
+      </section>
+
+      <section id="adminPage" class="page">
+        <div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Admin Settings</h1><p class="subheading">Manage users, roles, permissions and workspace access.</p></div><span class="role-badge large">ADMIN ONLY</span></div>
+        <div class="content-card admin-settings-card" data-perm-any="users.manage permissions.manage sessions.manage"><div class="card-heading"><div><h2>Guest account</h2><p>Update the password or revoke the active Guest session.</p></div><span class="account-state"><i></i> Guest account enabled</span></div>
+          <div class="guest-identity"><div class="guest-avatar">G</div><div><b>guest@americana.com</b><small>Role: Guest · Job Title: Logistics</small></div></div>
+          <form id="guestPasswordForm" class="password-admin-form"><div class="form-field"><label for="newGuestPassword">New Guest Password</label><input id="newGuestPassword" type="password" minlength="8" placeholder="Enter a new password (minimum 8 characters)" required></div><div class="form-field"><label for="confirmGuestPassword">Confirm New Password</label><input id="confirmGuestPassword" type="password" minlength="8" placeholder="Confirm the new password" required></div><button class="primary-btn" type="submit">Update Guest Password</button></form>
+          <div class="admin-actions"><div><b>Sign out Guest everywhere</b><p>Revoke the current Guest session. The Guest must sign in again.</p></div><button id="kickGuestBtn" class="outline-btn" data-perm="sessions.manage">Force Guest Logout</button></div>
+        </div>
+        <div class="content-card permissions-card" data-perm="permissions.manage">
+          <div class="card-heading"><div><h2>Guest access permissions</h2><p>Choose which workspace areas and actions are available to the Guest account.</p></div><span class="account-state"><i></i> Admin controlled</span></div>
+          <form id="guestPermissionsForm" class="permissions-grid">
+            <label class="permission-option"><span><b>Home</b><small>Overview and recent records</small></span><input type="checkbox" name="home" checked></label>
+            <label class="permission-option"><span><b>Data Entry</b><small>Open and view shipment records</small></span><input type="checkbox" name="entry" checked></label>
+            <label class="permission-option"><span><b>Add Records</b><small>Create and save new shipment records</small></span><input type="checkbox" name="addRecords" checked></label>
+            <label class="permission-option"><span><b>Export to Sheet / CSV</b><small>View export page and download CSV files</small></span><input type="checkbox" name="export" checked></label>
+            <div class="permission-submit"><button class="primary-btn" type="submit">Save Guest Permissions</button></div>
+          </form>
+        </div>
+
+        <div class="content-card" id="usersCard" data-perm="users.manage"><div class="card-heading"><div><h2>User management</h2><p>Create users, assign roles, enable or disable accounts and manage sessions.</p></div><button id="addUserBtn" class="primary-btn" type="button">＋ Add user</button></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Last login</th><th>Sessions</th><th>Actions</th></tr></thead><tbody id="usersTableBody"></tbody></table></div></div>
+        <div class="content-card" id="permEditorCard" data-perm="permissions.manage"><div class="card-heading"><div><h2>Permission editor</h2><p>Select a user or role, toggle individual permissions, then save. Enforced by the backend on every request.</p></div><span class="account-state"><i></i> Stored in database</span></div>
+          <div class="perm-toolbar"><div class="form-field"><label for="permTarget">User or role</label><select id="permTarget"></select></div><p id="permInfo" class="perm-info"></p></div>
+          <div id="permGrid" class="permissions-grid"></div>
+          <div class="perm-save"><label class="perm-revoke"><input type="checkbox" id="permRevoke" checked> Sign out affected users so changes apply at next login</label><button id="permSaveBtn" class="primary-btn" type="button">Save permissions</button></div></div>
+        <div class="content-card" id="settingsCard" data-perm="settings.manage"><div class="card-heading"><div><h2>Application settings</h2><p>Workspace-wide options.</p></div></div><form id="settingsForm" class="password-admin-form"><div class="form-field"><label for="sessionHours">Session length (hours, 1–72)</label><input id="sessionHours" type="number" min="1" max="72" required></div><div></div><button class="primary-btn" type="submit">Save settings</button></form></div>
+        <div class="content-card" id="auditCard" data-perm="audit.view"><div class="card-heading"><div><h2>Audit log</h2><p>Append-only record of security and data events.</p></div><div class="record-actions"><div class="search-box">⌕ <input id="auditFilter" type="search" placeholder="Filter by action, e.g. login"></div><button class="text-btn" id="auditRefresh" type="button">Refresh ↻</button></div></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead><tbody id="auditTableBody"></tbody></table></div><div class="table-foot"><span id="auditSummary"></span><span>Newest first</span></div></div>
+        <div class="content-card danger-zone" data-perm-any="workspace.restart workspace.shutdown"><div class="card-heading"><div><h2>Emergency shutdown & restart</h2><p>Control workspace availability and revoke active sessions for every user.</p></div><span class="danger-label">HIGH IMPACT</span></div><div class="shutdown-action"><div><b>Workspace controls</b><p>Restart signs everyone out while preserving records and settings. Shutdown blocks normal access until Admin restores the workspace.</p></div><div class="shutdown-buttons"><button id="restartBtn" class="restart-btn" type="button" data-perm="workspace.restart">↻ Restart Workspace</button><button id="shutdownBtn" class="danger-btn" type="button" data-perm="workspace.shutdown">⏻ Shut down workspace</button></div></div></div>
+      </section>
+      <footer class="app-footer">Americana Logistics Workspace</footer>
+    </main>
+  </div>
+
+  <div id="lockModal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><div class="lock-modal"><div class="lock-icon">⌁</div><p class="eyebrow">SECURITY NOTICE</p><h2>Temporarily locked</h2><p>Too many unsuccessful sign-in attempts. Please wait before trying again.</p><div class="countdown"><strong id="countdown">10</strong><span>seconds remaining</span></div></div></div>
+  <div id="dialogModal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><form id="dialogForm" class="dialog-card"><h2 id="dialogTitle"></h2><div id="dialogBody"></div><p id="dialogError" class="field-error" aria-live="polite"></p><div class="form-actions"><button type="button" class="outline-btn" id="dialogCancel">Cancel</button><button type="submit" class="primary-btn" id="dialogSubmit">Save</button></div></form></div>
+  <input type="file" id="importFile" class="hidden" accept=".csv,.txt,.xlsx">
+  <div id="toast" class="toast" role="status"></div>
+  <script src="localapi.js"></script>
+  <script src="app.js"></script>
+</body></html>
